@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Album Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="custom-bg" class="custom-bg" aria-hidden="true" hidden>
+      <div class="custom-bg-scrim"></div>
+    </div>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="header-shell">
+      <header class="site-header glass">
+        <span class="brand">Album Finder</span>
+        <input id="bg-file-input" type="file" accept="image/*" hidden />
+        <div id="header-actions" class="header-actions"></div>
+      </header>
+    </div>
+
+    <main id="main-content" class="site-main">
+      <div class="container">
+        <noscript>
+          <p class="noscript-notice glass">
+            Album Finder requires JavaScript to connect to Spotify.
+          </p>
+        </noscript>
+
+        <div id="status-region" class="status-region" aria-live="polite"></div>
+
+        <section
+          id="auth-view"
+          class="auth-view glass glass-strong"
+          aria-labelledby="auth-heading"
+        >
+          <h1 id="auth-heading" class="page-title">
+            Find every album by your favorite artist
+          </h1>
+          <p class="auth-description">
+            Connect your Spotify account to search artists and browse their full
+            list of albums and singles in one place.
+          </p>
+          <button id="login-button" type="button" class="btn btn-primary">
+            Log in with Spotify
+          </button>
+        </section>
+
+        <section
+          id="app-view"
+          class="app-view"
+          aria-labelledby="search-heading"
+          hidden
+        >
+          <section class="search-section">
+            <h1 id="search-heading" class="page-title search-heading">
+              Find artist albums
+            </h1>
+            <form id="search-form" class="search-form glass" novalidate>
+              <label for="artist-input" class="sr-only">Artist name</label>
+              <input
+                id="artist-input"
+                name="artist"
+                type="search"
+                class="search-input"
+                placeholder="Search artist"
+                autocomplete="off"
+              />
+              <button
+                id="search-button"
+                type="submit"
+                class="btn btn-primary search-submit"
+              >
+                Search
+              </button>
+            </form>
+            <p
+              id="search-feedback"
+              class="field-feedback"
+              role="alert"
+              hidden
+            ></p>
+          </section>
+
+          <section
+            id="artists-section"
+            class="artists-section"
+            aria-live="polite"
+            hidden
+          ></section>
+
+          <section
+            id="albums-section"
+            class="albums-section"
+            aria-live="polite"
+            hidden
+          ></section>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

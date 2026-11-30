@@ -1,0 +1,13 @@
+# Editor & tooling caches
+.impeccable/
+.vscode/
+.idea/
+
+# Local secrets (never commit real secrets)
+.env
+.env.local
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
