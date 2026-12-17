@@ -85,7 +85,7 @@ function cleanAuthParamsFromUrl() {
 export async function loginWithSpotify() {
   if (!isClientIdConfigured()) {
     throw new Error(
-      "Client ID is not set. Open js/auth.js and replace CLIENT_ID with your Client ID from the Spotify Developer Dashboard."
+      "Client ID is not set. Open js/infrastructure/auth.js and replace CLIENT_ID with your Client ID from the Spotify Developer Dashboard."
     );
   }
 
@@ -173,7 +173,7 @@ export async function handleAuthCallback() {
         handled: true,
         ok: false,
         error:
-          "Could not exchange the login code for a Spotify token. Make sure CLIENT_ID and REDIRECT_URI in js/auth.js match your Spotify Dashboard exactly.",
+          "Could not exchange the login code for a Spotify token. Make sure CLIENT_ID and REDIRECT_URI in js/infrastructure/auth.js match your Spotify Dashboard exactly.",
       };
     }
 

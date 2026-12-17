@@ -28,7 +28,7 @@ Before running the app locally, register a Spotify app so you have your own Clie
 
 ## Running Locally
 
-Open `js/auth.js` and update the two constants at the top of the file to match your dashboard app:
+Open `js/infrastructure/auth.js` and update the two constants at the top of the file to match your dashboard app:
 
 ```js
 export const CLIENT_ID = "YOUR_SPOTIFY_CLIENT_ID";
@@ -50,25 +50,22 @@ Since there is nothing to compile, you can host the repository as-is on GitHub P
 - On GitHub Pages, open Settings -> Pages, deploy from `main` at `/ (root)`, and copy the live URL (for example, `https://tedsani-adinata.github.io/Spotify-Album-Finder/`).
 - On Netlify, import the repository, leave the build command empty, and set the publish directory to `.`.
 
-After deploying, add your live HTTPS URL (including the trailing slash) to Redirect URIs in the Spotify Developer Dashboard, update `REDIRECT_URI` in `js/auth.js` to match, and push the change.
+After deploying, add your live HTTPS URL (including the trailing slash) to Redirect URIs in the Spotify Developer Dashboard, update `REDIRECT_URI` in `js/infrastructure/auth.js` to match, and push the change.
 
 ## Project Files
 
 ```text
 .
-├── index.html          # Main page markup
-├── css/
-│   └── style.css       # Theme tokens, glassmorphism styles, responsive grid
+├── index.html             # Main page markup
+├── css/style.css          # Theme and responsive layout
 ├── js/
-│   ├── auth.js         # Client config, PKCE login (SHA-256), token refresh
-│   ├── api.js          # Artist search and paginated album requests
-│   ├── background.js   # Local image compression (<canvas>) and storage
-│   ├── ui.js           # DOM rendering via textContent (no innerHTML)
-│   └── main.js         # App startup, OAuth callback, event handlers
-├── docs/
-│   ├── prd.md          # Product requirements
-│   └── design.md       # Visual specification
-├── .env.example        # Config reference notes
+│   ├── domain/catalog.js  # Pure artist and album mapping
+│   ├── application/        # Catalog and background workflows, API errors
+│   ├── infrastructure/     # Spotify HTTP, PKCE auth, image storage
+│   ├── presentation/       # DOM rendering and event handlers
+│   └── main.js             # Dependency wiring and startup
+├── docs/                  # Product and visual specifications
+├── .env.example           # Config reference notes
 ├── .gitignore
 └── README.md
 ```

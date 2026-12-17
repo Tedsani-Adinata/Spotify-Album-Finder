@@ -66,14 +66,14 @@ Orang yang ingin cepat melihat daftar lengkap album seorang artis tanpa harus me
 ```
 album-finder/
 ├── index.html
-├── css/
-│   └── style.css
+├── css/style.css
 ├── js/
-│   ├── main.js        // inisialisasi dan event handler
-│   ├── auth.js        // alur PKCE, simpan dan ambil token
-│   ├── api.js         // fungsi fetch ke Spotify
-│   └── ui.js          // render hasil ke DOM
-├── .env.example       // catatan Client ID (bukan rahasia, lihat bagian keamanan)
+│   ├── domain/catalog.js
+│   ├── application/       // katalog, latar, error
+│   ├── infrastructure/    // Spotify API, PKCE, penyimpanan gambar
+│   ├── presentation/      // DOM dan event handler
+│   └── main.js            // perakitan dan startup
+├── .env.example
 └── README.md
 ```
 
